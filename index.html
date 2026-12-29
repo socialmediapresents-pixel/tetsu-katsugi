@@ -539,10 +539,11 @@ async function rpc(f,o){const c=new AbortController(),t=setTimeout(()=>c.abort()
 function nStart(k){nr=ONL&&nt?rpc('tk_start',{p:nt.id,k:nt.key,stage:k}).catch(()=>null):null}
 function nEnd(sc,m){const q=nr,c=CH;nr=null;if(!q)return;$('kb').textContent='送信中…';q.then(async id=>{if(!id)throw 0;const o=await rpc('tk_submit',{p:nt.id,k:nt.key,run:id,score:sc,m,ch:c});if(!o.ok)throw 0;await nMine()}).catch(()=>{$('kb').textContent='送れませんでした'})}
 let nW='',nH=0,nF='';const nKb=()=>{$('kb').textContent=nW+(nH?`　ハート${nH}個`:'')};
-async function nMine(){if(!ONL||!nt)return;const[q,f]=await Promise.all([rpc('tk_rank',{kind:'week',p:nt.id}),rpc('tk_friends',{p:nt.id,k:nt.key})]);nW=q.me?`今週 ${q.me.n}位`:'今週はまだ';nH=f.inbox||0;nKb()}
+const nGone=()=>{nt=null;nW='';nH=0;nKb();try{localStorage.removeItem('katsugi-net')}catch(e){}};
+async function nMine(){if(!ONL||!nt)return;const[q,f]=await Promise.all([rpc('tk_rank',{kind:'week',p:nt.id}),rpc('tk_friends',{p:nt.id,k:nt.key})]);if(f.err==='auth')return nGone();nW=q.me?`今週 ${q.me.n}位`:'今週はまだ';nH=f.inbox||0;nKb()}
 // ── フレンド ── 招待リンクかコードでつながる。ハートは1人に1日1個
 const HT='<svg viewBox="0 0 32 29" aria-hidden="true"><path d="M16 27C3 18 2 12 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 3-1 9-14 18z" fill="#fff" stroke="#3a1230" stroke-width="2.4"/></svg>';let nL=[];
-async function nFr(msg){const me=++nQ;$('ks').textContent=msg||'読み込み中…';try{const q=await rpc('tk_friends',{p:nt.id,k:nt.key});if(me!==nQ||nK!=='fr'||!$('ke').hidden)return;if(q.err)throw 0;nL=q.list;nH=q.inbox;nKb();const n=nL.length-1;
+async function nFr(msg){const me=++nQ;$('ks').textContent=msg||'読み込み中…';try{const q=await rpc('tk_friends',{p:nt.id,k:nt.key});if(me!==nQ||nK!=='fr'||!$('ke').hidden)return;if(q.err==='auth'){nGone();return nEdit(true)}if(q.err)throw 0;nL=q.list;nH=q.inbox;nKb();const n=nL.length-1;
   $('kg').hidden=!nH;$('kg').disabled=false;$('kg').textContent=nH?`${q.from[0]}${q.from.length>1?'たち':''}からハート${nH}個！ 受け取る`:'';$('ku').innerHTML=`あなたのコード<br><b>${nE(q.code)}</b>`;
   $('kq').href='https://line.me/R/share?text='+encodeURIComponent(`【鉄かつぎ走】${nt.name}からの招待！フレンドになって、ハートを送り合おう\n${location.origin+location.pathname}?f=${q.code}&openExternalBrowser=1`);
   $('kl').className='fr';$('kl').innerHTML=nL.map((o,i)=>nFi(o,i)).join('');$('ky').hidden=!nL.some(o=>o.f&&!o.sent);$('ky').disabled=false;
