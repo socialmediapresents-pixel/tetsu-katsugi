@@ -1,0 +1,39 @@
+# 鉄かつぎ走の iPhone アプリを Codemagic の Mac で組み立てて、TestFlight（公開前に試す場所）に送る。App Store の審査には出さない
+# 無料の時間を使いすぎないよう、自動では動かさず、Codemagic の画面から手で始める
+# 鍵「koiro」と証明書は、Codemagic に登録ずみのもの（Koiro と同じ Apple アカウント）を使う
+workflows:
+  ios-testflight:
+    name: 鉄かつぎ走 TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    integrations:
+      app_store_connect: koiro
+    environment:
+      # 証明書は Apple アカウントにつき共通なので、登録ずみの Koiro の指定で Mac に入れてもらう。Koiro のアプリ自体には触らない
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.koirotalk.app
+      node: 24
+      xcode: latest
+      vars:
+        BUNDLE_ID: com.socialmediapresents.tetsukatsugi
+    scripts:
+      - name: Appleへの登録と署名の準備
+        script: bash app/ios-prepare.sh
+      - name: ゲームをアプリに入れる
+        script: cd app && npm ci && npm run sync
+      - name: 署名して組み立てる
+        script: |
+          set -e
+          # 同じ番号は2度送れないので、組み立てるたびに番号を上げる
+          sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9]*;/CURRENT_PROJECT_VERSION = $PROJECT_BUILD_NUMBER;/" app/ios/App/App.xcodeproj/project.pbxproj
+          xcode-project use-profiles --project app/ios/App/App.xcodeproj
+          xcode-project build-ipa --project app/ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
