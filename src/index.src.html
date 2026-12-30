@@ -27,6 +27,7 @@ h1{font:400 clamp(44px,14vw,76px)/1.05 "Dela Gothic One",sans-serif;margin:0;col
 #over p{margin:0;max-width:19em;font-size:17px;white-space:pre-line;background:var(--paper);border-radius:12px;padding:10px 16px}
 #pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;max-width:360px}
 #pick button{background:var(--paper);border:4px solid var(--ink);border-radius:14px;padding:4px 3px 9px;line-height:1.35;font-size:13px}#pick button[aria-checked=false]{background:#d8c9bd}
+@keyframes po{0%{transform:scale(.88)}45%{transform:scale(1.09)}72%{transform:scale(.97)}100%{transform:none}}#pick button.po{animation:po .3s ease-out}@media(prefers-reduced-motion:reduce){#pick button.po{animation:none}}
 #pick button[aria-checked=true]{background:var(--hot);box-shadow:0 0 0 4px #fff}
 #pick canvas{position:static;display:block;width:92px;height:85px;margin:auto}#pick b{display:block;font:400 19px/1.3 "Dela Gothic One",sans-serif}
 #pick.many{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}#pick.many button{font-size:0;padding:4px 0 7px;border-width:3px}#pick.many canvas{width:62px;height:57px}#pick.many b{font-size:12px;white-space:nowrap;letter-spacing:-.1em}#pick button[hidden]{display:none}#pick.strip{flex:none;display:flex;overflow-x:auto;touch-action:pan-x pan-y;scroll-snap-type:x proximity;padding:5px 5px 8px;margin:-5px 0 -8px;gap:7px;position:relative}#pick.strip button{flex:0 0 78px;scroll-snap-align:center}#pick.strip b{font-size:13px}#pick.strip canvas{width:70px;height:64px}
@@ -296,7 +297,7 @@ function star(x,y,r,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCu
 // 専用サイトで開いたときだけオンライン機能を出す(claude.aiの中では外のサーバーにつながらない)
 // ── 版 ── 公開するたびに1ふやす。version.json と比べて、古かったら「新しくしてな」を出す
 // NV は対戦のきまりが変わったときだけふやす。アプリとブラウザは NV が同じならいっしょに遊べる
-const VER=36,NV=34;let vNew=0,vCkT=0;
+const VER=37,NV=34;let vNew=0,vCkT=0;
 // ストアのアプリの中かどうか。アプリでは、友だちに送るリンクは公開サイトのほうにする
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),SITE='https://socialmediapresents-pixel.github.io/tetsu-katsugi/',STORE={ios:'',android:''};if(NAT)document.documentElement.classList.add('nat');
 const ONL=NAT||/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname),BASE=NAT?SITE:location.origin+location.pathname,HOME=ONL?BASE+'?openExternalBrowser=1':'https://claude.ai/artifact/XojXKzh8b88QC4Ax33rM92';
@@ -1126,7 +1127,10 @@ let last=0,acc=0;function loop(t){const d=Math.min(.05,(t-last)/1000||0);last=t;
 $('stage').addEventListener('pointerdown',e=>{if(e.target.closest('button,a,#gtab,#wd,#sv,#lg,#rk,#vs,#ml,#pz'))return;e.preventDefault();if(EG)return egTap();if(UR){if(mode==='run')UR.pb=1;return}if(CO)return coDown(e);if(AR)return arDown(e);if(GA)return gTap();if(VR&&VR.sp)return vThrow(e.clientX);press()});
 for(const v of['pointerup','pointercancel'])addEventListener(v,release);
 addEventListener('keydown',e=>{if(e.target.id==='si'||e.target.id==='kn'||e.target.id==='ki'||e.target.id==='vi')return;if(GA){if(e.key===' '&&!e.target.closest('button')){e.preventDefault();if(!e.repeat)gTap()}else if(e.key==='Escape')gClose();return}if((e.key===' '||e.key==='ArrowUp')&&mode==='run'&&!AR&&!CO&&!UR){e.preventDefault();if(!e.repeat)press()}});addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp')release()});
-for(const i of CHS)$('ch'+i).addEventListener('click',()=>{pick(i);audio();if(mode==='title')mplay(0,0,.7);snd([600,300,900,360,820,700,420,1050,520,180,1180,240,150,1320,1568,1397,1175,130,165,196,220,247,294,262,988,440][i],.12,'triangle',.08)});pick(CH);
+// キャラ選び：鉄のカキーン＋キャラごとの高さの音＋はねる動き。最初のひと押しは、音の準備ができてから鳴らす
+const SELR=[1,.9,1.14,.84,.95,1.2,1.06,1.17,.88,1.02,1.22,.98,.8,1.25,1.28,1.26,1.24,.82,.84,.88,.92,.95,.98,1.1,1.18,1.12];
+function selSnd(i){if(mute||!ac)return;const t0=performance.now(),go=()=>mload('sel').then(b=>{if(!b||mute||CH!==i||performance.now()-t0>900)return;try{if(M.sel)M.sel.stop()}catch(e){}const q=ac.createBufferSource(),v=ac.createGain();q.buffer=b;q.playbackRate.value=SELR[i]||1;v.gain.value=.8;q.connect(v).connect(ac.destination);q.start();M.sel=q});if(ac.state==='running')go();else{const r=ac.resume();r&&r.then?r.then(go,()=>{}):go()}}
+for(const i of CHS)$('ch'+i).addEventListener('click',()=>{pick(i);audio();selSnd(i);buzz(18);if(mode==='title')mplay(0,0,.7);const b=$('ch'+i);b.classList.remove('po');void b.offsetWidth;b.classList.add('po')});pick(CH);
 $('cont').addEventListener('click',()=>{if(!spend())return staDraw();start(+$('cont').dataset.k,+$('cont').dataset.h);$('cont').blur()});
 $('go').addEventListener('click',()=>{if(loaded<NAMES.length)return;if(!spend())return staDraw();start();$('go').blur()});
 const icon=()=>{$('w').setAttribute('d',mute?'M17 9.500l5 5M22 9.500l-5 5':'M16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11');$('snd').setAttribute('aria-label',mute?'音を出す':'音を消す')};
