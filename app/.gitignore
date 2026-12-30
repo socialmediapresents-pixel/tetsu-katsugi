@@ -11,3 +11,4 @@ android/app/build/
 *.p12
 *.mobileprovision
 local.properties
+ios/App/CapApp-SPM/symlinks/
