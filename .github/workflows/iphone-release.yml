@@ -7,7 +7,7 @@ permissions:
 concurrency: iphone-release
 jobs:
   release:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 60
     env:
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
