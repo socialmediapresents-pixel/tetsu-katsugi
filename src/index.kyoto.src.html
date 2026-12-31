@@ -355,7 +355,8 @@ const FO=[{w:21,h:36,tw:44,pt:200,sh:30,v:['q0','q1','q2','o0'],s:['アメちゃ
 {w:17,h:36,tw:46,pt:400,sh:24,v:[],s:['ニョロ〜ン','見たな〜？','こんにちは〜'],win:['',''],fly:['','ミミィ〜ズ！']},
 {w:33,h:82,tw:0,pt:0,sh:0,v:[],s:['大ミミズ大王や〜！','のみこんだるで〜！','下からこんにちは〜！'],win:['',''],fly:['','']},
 {w:24,h:33,tw:54,pt:300,sh:40,v:[],s:['カバン いくで〜！','テスト終わったー！','遅刻や〜！ どいて〜！'],win:['',''],fly:['','きゃ〜！ うわ〜！']},
-{w:13,h:22,tw:44,pt:200,sh:20,v:[],s:[''],win:['',''],fly:['','カバンが〜！']}];
+{w:13,h:22,tw:44,pt:200,sh:20,v:[],s:[''],win:['',''],fly:['','カバンが〜！']},
+{w:18,h:42,tw:46,pt:300,sh:0,v:[],s:['にょきっ！','ズボッ！','春はまだか〜？'],win:['',''],fly:['','タケノコ〜！']}];
 // 落ちた人が投げる、キャラごとの物 (h 高さ)
 const TH=[...Array(3).fill({n:'鉄骨',i:'st0',h:17}),{n:'串カツ',i:'g1',h:74,dy:6},{n:'通天閣',i:'g4',h:88,dy:4},{n:'ポテト',i:'tp',h:70},{n:'扇子',i:'p0',h:62,dy:8},{n:'カバン',i:'tb',h:52},{n:'竹',i:'bam',h:27},{n:'タイヤ',i:'tt',h:60},{n:'虹の星',i:'ts',h:62},{n:'モンキー',i:'wr',h:30},{n:'火の玉',i:'fb',h:64},{n:'音符',i:'on',h:64},...Array(3).fill({n:'ポテト',i:'tp',h:70}),{n:'スミ',i:'ink',h:52},{n:'鉄の玉',i:'p1',h:58,s:'鉄の玉、アツイゼ！',c:'#ff9a4a'},{n:'スミ',i:'p2',h:56,s:'スミまみれや！',c:'#c9b0ff'},{n:'子牛',i:'p3',h:68,s:'モォ〜！ いっといで！',c:'#ffb0d8'},{n:'ボール',i:'p4',h:44,s:'ノックいくぞ！',c:'#ffffff'},{n:'アメちゃん',i:'p5a',h:56,s:'アメちゃんやで！',c:'#ff9ae0'},{n:'串カツ',i:'p6',h:66,s:'串カツ、お待ち！',c:'#ffc06a'},{n:'手裏剣',i:'sk',h:50,s:'手裏剣や！',c:'#cfd8ff'},{n:'ケータイ',i:'ke',h:56,s:'ケータイ ぽーい！',c:'#ff9ad0'}],TY=[['おばちゃん','oba0'],['ヤンキー','yan'],['バット少年','kid0']];
 const swing=o=>o.k===2&&!(o.h>0)&&!o.out&&o.sw%1>.5&&o.sw%1<.92;
@@ -765,15 +766,15 @@ function vAt(o,t){const b=o.b;if(!b.length)return null;let i=b.length-1;while(i>
 // ── 京都編(1人用) ── 大阪から京都まで、1駅ずつCPU3人と競走。1位でつぎの駅へ
 // 落ちても終わらず、つぎの足場に戻る(そのぶん遅れる)。鉄5本でダッシュ
 const KYO=/kyoto/.test(location.pathname+location.hash);
-const KS=['大阪','新大阪','東淀川','吹田','岸辺','千里丘','茨木','総持寺','摂津富田','高槻','島本','山崎','長岡京','向日町','桂川','西大路','京都'],KD=[2,2,0,1,2,2,0,1,2,2,1,2,2,0,1,0,0],KO=5,KL_=340,KW=[['k0','k1'],['k1','k2'],['k2s','k3'],['k3n','k4'],['k4d','k6a'],['k6a','k6'],,,,,['k11','k11'],,,['k13','k13'],['k14','k14'],['k15','k15']],KBS={5:{n:'巨大人面ミミズ',hp:5},10:{n:'闇の大魔女',hp:3,mj:1},13:{n:'コウモリの大群',ch:1,hp:0,L:360},14:{n:'闇の魔王',hb:8,hp:0},15:{n:'巨大舞妓はんロボ',hb:9,hp:0}},KTA=s=>[30-1.1*s,28.5-1.05*s].map(v=>Math.round(v*10)/10);
+const KS=['大阪','新大阪','東淀川','吹田','岸辺','千里丘','茨木','総持寺','摂津富田','高槻','島本','山崎','長岡京','向日町','桂川','西大路','京都'],KD=[2,2,0,1,2,2,0,1,2,2,1,2,2,0,1,0,0],KO=16,KL_=340,KW=[['k0','k1'],['k1','k2'],['k2s','k3'],['k3n','k4'],['k4d','k6a'],['k6a','k6'],['k6s','k7'],['k7n','k8'],['k8d','k9'],['k9','k10'],['k11','k11'],['k11d','k12'],['k12','k13d'],['k13','k13'],['k14','k14'],['k15','k15']],KBS={5:{n:'巨大人面ミミズ',hp:5},10:{n:'闇の大魔女',hp:3,mj:1},13:{n:'コウモリの大群',ch:1,hp:0,L:360},14:{n:'闇の魔王',hb:8,hp:0},15:{n:'巨大舞妓はんロボ',hb:9,hp:0}},KTA=s=>{let t=0;for(let x=0;x<KL_;x+=2)t+=44/spd(115+s*12+x*.2);return[.958,.91].map(v=>Math.round(t*v*10)/10)};
 let KR=null,kS={t:{},s:{}};try{const q=JSON.parse(localStorage.getItem('katsugi-kyo'));if(q&&q.t&&q.s)kS=q}catch(e){}
 const krF=t=>t==null?'':Math.floor(t)+'秒'+String(Math.floor(t%1*100)).padStart(2,'0');
 function krMenu(q){if(!q)audio();$('kr').hidden=false;$('krh').innerHTML='<small>大阪から京都へ、1駅ずつ大競走！</small>京都編';$('krp').textContent='CPU3人と競走や。1位でつぎの駅へ！\n鉄を5本ひろうと ダッシュ！';for(const i of['krs','krt','krr','krg','krn'])$(i).hidden=true;$('krl').hidden=false;$('krb').textContent='とじる';
   $('krl').innerHTML=KS.slice(1).map((n,i)=>{const B=KBS[i],ok=i<KO&&KYO||B||i<KO&&(!i||kS.s[i-1]),t=kS.t[i];return`<li><button data-s="${i}" ${ok?'':'disabled'}><i>${i+1}</i><span>${KS[i]} → ${n}${B?`<small>${B.ch?'MISSION':'BOSS'} ${B.n}</small>`:''}</span><em>${i>=KO&&!B?'じゅんび中':!ok?'前の駅で1位なら開く':t!=null?`<b>${'★'.repeat(kS.s[i]||0)+'☆'.repeat(3-(kS.s[i]||0))}</b>\n${krF(t)}`:'スタート！'}</em></button></li>`}).join('')}
 function krGo(s){for(const i of['kr','over','rk','sv','wd','lg','vs','vk','vw'])$(i).hidden=true;audio();mstop(.1);
-  const cs=CHS.filter(c=>c!==CH&&!(c>13&&c<17)).sort(()=>Math.random()-.5),f=[.955,1.005,1.055].map(v=>v+s*.006);
+  const cs=CHS.filter(c=>c!==CH&&!(c>13&&c<17)).sort(()=>Math.random()-.5),f=[.955,1.005,1.055].map(v=>v+Math.min(s,5)*.006);
   KR={s,bs:KBS[s],bh:KBS[s]?KBS[s].hp:0,wn:24,L:KBS[s]?KBS[s].L||500:KL_,t:0,c:3.7,b:0,sl:0,k:1,nx:5,rk:0,fin:null,me:{me:1,name:nt?nt.name:'じぶん',l:{c:CH,...bag.eq}},o:(KBS[s]?[]:f).map((v,i)=>({i:i+1,name:'CPU'+(i+1),l:{c:cs[i],load:'',head:'',body:''},f:v,x:-34*(i+1)-8,y:base,vy:0,air:0,run:i*2,k:1,sl:0,ph:Math.random()*6,n:1,fin:null,nh:rnd(5,10)}))};
-  for(const o of KR.o)need('c'+o.l.c);for(const n of['kgo','ktr','kp0','kp1','sn0','sn1','bt0','bt1','wm0','wm1','wm2','cp0','cp1','cp2','sb0',...(KBS[s]?KBS[s].mj?['dw0','dw1','dw2']:KBS[s].hb?[`bs${KBS[s].hb}_0`,`bs${KBS[s].hb}_1`,'p'+KBS[s].hb]:KBS[s].ch?[]:['gw0','gw1','gw2']:[]),...KW[s]])need(n);
+  for(const o of KR.o)need('c'+o.l.c);for(const n of['kgo','ktr','kp0','kp1','sn0','sn1','bt0','bt1','wm0','wm1','wm2','cp0','cp1','cp2','sb0','tk0','tk1',...(KBS[s]?KBS[s].mj?['dw0','dw1','dw2']:KBS[s].hb?[`bs${KBS[s].hb}_0`,`bs${KBS[s].hb}_1`,'p'+KBS[s].hb]:KBS[s].ch?[]:['gw0','gw1','gw2']:[]),...KW[s]])need(n);
   VR={kr:1,cd:9,seed:1+Math.random()*2e9|0};qs=VR.seed;qs=VR.seed;reset(0);if(KBS[s]){if(KBS[s].mj)mjNew();if(KBS[s].ch){KR.ch={gp:98,c:0,w:0};KR.bs=0;KR.c=3.3;ksnd('k_warn',.55);buzz([200,100,200,100,200]);mload('k_bats')}if(KBS[s].hb){KR.hb=KBS[s].hb;KR.bh=0;p.n=15;seg=[{x:-600,w:1360,y0:base,y1:base,kind:'deck',drop:0,hit:0}];obas=[];items=[];const q=add(1e7,base,base,'arena',120);q.k=0;mload(KR.hb===8?'k_maou':'k_robo')}}p.ms=1e9;mode='run';ban=null;hp();$('route').style.display='none';$('aqt').hidden=false;$('aqt').style.cssText='top:116px;bottom:auto;left:auto;right:10px';mload('goal');for(const n of['k_get','k_jump','k_jump2','k_dash','k_worm','k_gong',...(KR.mj?['k_orb','k_thunder','k_dodge','k_dark']:[])])mload(n);VO.forEach(v=>mload('v_'+v))}
 function krOut(){$('score').previousElementSibling.textContent='点数';VR=null;KR=null;$('aqt').hidden=true;$('aqt').style.cssText='';$('route').style.display='';mstop(.2);mode='title';shown=-1;reset(0);$('kr').hidden=true;$('over').hidden=false;hp();smS='';staDraw();if(ac)mplay(0,0,.7)}
 const krV=(v,d)=>{const A=KR,t=A.sl>0?.5:A.b>0?1.42:1;A.k+=(t-A.k)*Math.min(1,(A.sl>0?14:7)*d);return v*A.k*(AB()===2||AB()===4||AB()===6?1.02:1)};
@@ -805,7 +806,7 @@ function krBot(o,d){const A=KR,M=krM(o.x/22);o.sl-=d;o.nh-=d;if(o.nh<0&&o.fin==n
 function krBots(cx){if(KR.mj)return mjFront(cx);if(KR.ch)return chDraw(cx);const sp=p,se=bag.eq;for(const o of KR.o){const x=o.x-cx;if(x<-70||x>W+70)continue;g.save();g.globalAlpha=.82;p={run:o.run,air:o.air,n:3,sway:0,sq:0,dead:0,tk:0,rb:0,fr:0,sup:0,th:0,v:o.v||205,vy:o.vy,y:o.y,bl:0,inv:0};bag.eq=o.l;runner(x,o.y,o.l.c);p=sp;bag.eq=se;g.restore();vTag(o.name,x,o.y-(TALL(o.l.c)||BSC(o.l.c)?142:108)-o.i%3*22,VC[o.i])}}
 // 京都編のザコ: 4 カッパ係長 5 ひるね仙人 6 コウモリ(飛んでるので下をくぐる) 7 人面ミミズ(地面から出てくる)
 // 駅ごとに出るザコ。9 中学生カップル(カバンを投げてくる) 10 そのカバン
-const KZ=[[4,5,6,7,4,5,6,7,0,1,2],[9,9,9,6,5,2],[7,7,9,5,6,4],[4,4,6,6,1,9,7],[9,9,4,5,6,7]];
+const KZ=[[4,5,6,7,4,5,6,7,0,1,2],[9,9,9,6,5,2],[7,7,9,5,6,4],[4,4,6,6,1,9,7],[9,9,4,5,6,7],[7],[5,5,4,7,9,1],[1,1,6,6,4,2],[9,2,2,7,5,6],[4,7,7,5,6,0],[7],[11,11,11,6,5,9],[11,11,7,9,4,6]];
 function krFly(o,d){if(o.k===6){o.h=82+Math.sin(o.t*5)*5+Math.pow(Math.max(0,1-o.t/.7),2)*300;if(o.t>.7)o.x-=22*d;return}
   if(o.k===9){o.h=0;if(!o.th_&&o.t>.32){o.th_=1;snd(420,.28,'triangle',.12,1100);obas.push({k:10,x:o.x-34,s:o.s,h:20,vy:0,t:0,go:1,vz:40})}return}
   if(o.k===10){o.x-=105*d;o.vz-=1150*d;o.h+=o.vz*d;if(o.h<=0){o.h=0;o.vz=o.bn?90:110;o.bn=1;puff(o.x,at(o.s,o.x),4,'#d99a7c');snd(160,.08,'square',.05,90)}if(o.x<o.s.x+8){o.s=seg.find(s=>o.x>=s.x&&o.x<=s.x+s.w)||o.s;if(o.x<o.s.x)o.x=-1e9}return}
@@ -814,6 +815,7 @@ function krFoe(o,air){const x=-57,z=114;if(o.k===4)return D(air||o.out?'kp1':'kp
   if(o.k===5){D(air||o.out?'sn1':'sn0',x,-97,z,z);if(!air&&!o.out)for(let i=0;i<3;i++){const u=(T*.45+i/3)%1;g.globalAlpha=Math.sin(u*3.14);TX('Z',18+u*26+Math.sin(u*7)*4,-74-u*34,10+u*10,'#fff','#6a4ac0');g.globalAlpha=1}return}
   if(o.k===9){const u=o.out?1:Math.min(1,o.t/.22);return D(o.out?'cp2':o.th_?'cp1':'cp0',-60+(1-u)*90,-102-Math.sin(u*3.14)*18-(o.out?0:Math.abs(Math.sin(T*8))*2),120,120)}
   if(o.k===10){g.translate(0,-17);g.rotate(-T*(o.out?14:6));return D('sb0',-25,-25,50,50)}
+  if(o.k===11){if(o.out)return D('tk1',-57,-97,114,114);const u=Math.min(1,o.t/.26),k=u<1?eb(u):1+.03*Math.sin(T*7);g.scale(1,Math.max(.05,k));return D('tk0',-57,-97,114,114)}
   if(o.k===6)return D(o.out||(T*7|0)%2?'bt0':'bt1',-59,-84,118,118);
   if(o.out)return D('wm2',x,-97,z,z);const u=Math.min(1,o.t/.32),k=u<1?eb(u):1+.05*Math.sin(T*9);g.scale(1,Math.max(.05,k));D((T*4|0)%2?'wm0':'wm1',x,-97,z,z)}
 // 巨大人面ミミズ: 地鳴り→地面からドバーン。飛びこえると頭に鉄が落ちて1ダメージ
