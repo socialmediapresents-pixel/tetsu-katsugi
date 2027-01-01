@@ -364,7 +364,7 @@ function star(x,y,r,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCu
 // 専用サイトで開いたときだけオンライン機能を出す(claude.aiの中では外のサーバーにつながらない)
 // ── 版 ── 公開するたびに1ふやす。version.json と比べて、古かったら「新しくしてな」を出す
 // NV は対戦のきまりが変わったときだけふやす。アプリとブラウザは NV が同じならいっしょに遊べる
-const VER=63,NV=37;let vNew=0,vCkT=0;
+const VER=64,NV=37;let vNew=0,vCkT=0;
 // ストアのアプリの中かどうか。アプリでは、友だちに送るリンクは公開サイトのほうにする
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),SITE='https://socialmediapresents-pixel.github.io/tetsu-katsugi/',STORE={ios:'',android:''};if(NAT)document.documentElement.classList.add('nat');
 const ONL=NAT||/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname),BASE=NAT?SITE:location.origin+location.pathname,HOME=ONL?BASE+'?openExternalBrowser=1':'https://claude.ai/artifact/XojXKzh8b88QC4Ax33rM92';
@@ -1693,7 +1693,7 @@ const bZm=()=>Math.max(1,W/BFW,H/BFW);
 function bbStart(q,at){reset(0);VR={bq:1,at,cd:9,sent:0,round:q.round,seed:q.seed,hit:0,co:0,m:null};V.o={};V.res=0;const L=q.mem.filter(m=>m.play).sort((a,b)=>a.i-b.i);for(const m of L)if(!m.me)V.o[m.i]={b:[],m:0,fin:null,i:m.i,name:m.name,l:m.l};bbOn({L,at,hard:q.secs===180?1:0,bk:q.stn===1?1:0,hp:q.hp>0?q.hp:200+1500*L.length})}
 // 始まるまで待つ。毎フレーム呼ばれて、つながりを見て、自分のようすを送る
 function bNet(d){const A=BB,n=now(),s=(n-A.at)/1000;if(n-A.ls>2600&&s>0&&A.P.length>1){A.stale=1;A.wt=n}A.ls=n;if(A.stale&&n-A.wt>3200)A.stale=0;
-  if(s<0){A.pre=1;const c=Math.ceil(-s);if(c<A.cd&&c<=3)snd(520,.16,'triangle',.16,520);A.cd=c;T+=d;bCam(1);return false}if(A.pre||A.pre==null){A.pre=0;A.cd=0;const q=$('aqt');q.textContent='ぬける';q.style.cssText='top:106px;bottom:auto;left:auto;right:12px';q.hidden=false;for(const e of A.P)e.at=n;snd(1040,.5,'triangle',.18,1040)}
+  if(s<0){A.pre=1;const c=Math.ceil(-s);if(c<A.cd&&c<=3)snd(520,.16,'triangle',.16,520);A.cd=c;T+=d;bCam(1);return false}if(A.pre||A.pre==null){A.pre=0;A.cd=0;const q=$('aqt');q.textContent='ぬける';q.style.cssText='top:12px;bottom:auto;left:auto;right:12px';q.hidden=false;for(const e of A.P)e.at=n;snd(1040,.5,'triangle',.18,1040)}
   for(const e of A.P)if(e.rem&&!e.gone&&n-e.at>4500){e.gone=1;if(A.ph!=='end')A.ban={t:e.name+' が抜けた',c:'#cfe0ff',l:1.6,z:26}}
   const m=A.P.length,gap=Math.max(200,m*m*1000/64);if(n-A.sent>gap)bSend();return true}
 const bPH=['in','z','w','b','end'],bZK=['c','l','s','d'],r0_=v=>Math.round(v||0);
