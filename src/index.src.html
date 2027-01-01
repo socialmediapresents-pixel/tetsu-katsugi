@@ -363,7 +363,7 @@ function star(x,y,r,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCu
 // 専用サイトで開いたときだけオンライン機能を出す(claude.aiの中では外のサーバーにつながらない)
 // ── 版 ── 公開するたびに1ふやす。version.json と比べて、古かったら「新しくしてな」を出す
 // NV は対戦のきまりが変わったときだけふやす。アプリとブラウザは NV が同じならいっしょに遊べる
-const VER=56,NV=35;let vNew=0,vCkT=0;
+const VER=57,NV=35;let vNew=0,vCkT=0;
 // ストアのアプリの中かどうか。アプリでは、友だちに送るリンクは公開サイトのほうにする
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),SITE='https://socialmediapresents-pixel.github.io/tetsu-katsugi/',STORE={ios:'',android:''};if(NAT)document.documentElement.classList.add('nat');
 const ONL=NAT||/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname),BASE=NAT?SITE:location.origin+location.pathname,HOME=ONL?BASE+'?openExternalBrowser=1':'https://claude.ai/artifact/XojXKzh8b88QC4Ax33rM92';
@@ -956,7 +956,7 @@ function kyNet(){const A=KR;VR.t=A.t;if(now()-(VR.sa||0)>250){VR.sa=now();(VR.sm
 async function kyDone(m){const me=V,c=Math.round(34+p.pk);VR.m=m;VR.co=c;VR.hit=0;bag.c+=c;bsave();mlA('r');VR.sent=now();vSend();for(let i=0;i<5;i++){try{const t=now(),q=await rpc('tk_room_done',vA({room:me.room,round:me.round,m}));if(V===me&&!q.err)vGot(q,(t+now())/2);break}catch(e){await new Promise(r=>setTimeout(r,900))}}if(V===me)vPoll()}
 function kyEnd(){KR.sh=1;mode='over';hp();mstop(.4);$('aqt').hidden=true;vShow();vDraw()}
 const krImgs=s=>{for(const n of['kgo','ktr','kp0','kp1','sn0','sn1','bt0','bt1','wm0','wm1','wm2','cp0','cp1','cp2','sb0','tk0','tk1',...(KBS[s]?KBS[s].mj?['dw0','dw1','dw2']:KBS[s].hb?[`bs${KBS[s].hb}_0`,`bs${KBS[s].hb}_1`,'p'+KBS[s].hb]:KBS[s].ch?[]:['gw0','gw1','gw2']:[]),...KW[s]])need(n);};
-function krOn(){p.ms=1e9;mode='run';ban=null;hp();$('route').style.display='none';$('aqt').hidden=false;$('aqt').style.cssText='top:116px;bottom:auto;left:auto;right:10px';mload('goal');for(const n of['k_get','k_jump','k_jump2','k_dash','k_worm','k_gong',...(KR.mj?['k_orb','k_thunder','k_dodge','k_dark']:[])])mload(n);VO.forEach(v=>mload('v_'+v))}
+function krOn(){p.ms=1e9;mode='run';ban=null;hp();$('route').style.display='none';$('aqt').hidden=!!(KR&&KR.ns);$('aqt').style.cssText='top:116px;bottom:auto;left:auto;right:10px';mload('goal');for(const n of['k_get','k_jump','k_jump2','k_dash','k_worm','k_gong',...(KR.mj?['k_orb','k_thunder','k_dodge','k_dark']:[])])mload(n);VO.forEach(v=>mload('v_'+v))}
 function krGo(s){for(const i of['kr','over','rk','sv','wd','lg','vs','vk','vw'])$(i).hidden=true;audio();mstop(.1);
   const cs=CHS.filter(c=>c!==CH&&!(c>13&&c<17)).sort(()=>Math.random()-.5),f=[.955,1.005,1.055].map(v=>v+Math.min(s,5)*.006);
   KR={s,bs:KBS[s],bh:KBS[s]?KBS[s].hp:0,wn:24,L:KBS[s]?KBS[s].L||500:KL_,t:0,c:3.7,b:0,sl:0,k:1,nx:5,rk:0,fin:null,me:{me:1,name:nt?nt.name:'じぶん',l:{c:CH,...bag.eq}},o:(KBS[s]?[]:f).map((v,i)=>({i:i+1,name:'CPU'+(i+1),l:{c:cs[i],load:'',head:'',body:''},f:v,x:-34*(i+1)-8,y:base,vy:0,air:0,run:i*2,k:1,sl:0,ph:Math.random()*6,n:1,fin:null,nh:rnd(5,10)}))};
