@@ -364,7 +364,7 @@ function star(x,y,r,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCu
 // 専用サイトで開いたときだけオンライン機能を出す(claude.aiの中では外のサーバーにつながらない)
 // ── 版 ── 公開するたびに1ふやす。version.json と比べて、古かったら「新しくしてな」を出す
 // NV は対戦のきまりが変わったときだけふやす。アプリとブラウザは NV が同じならいっしょに遊べる
-const VER=66,NV=38;let vNew=0,vCkT=0;
+const VER=67,NV=38;let vNew=0,vCkT=0;
 // ストアのアプリの中かどうか。アプリでは、友だちに送るリンクは公開サイトのほうにする
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),SITE='https://socialmediapresents-pixel.github.io/tetsu-katsugi/',STORE={ios:'',android:''};if(NAT)document.documentElement.classList.add('nat');
 const ONL=NAT||/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname),BASE=NAT?SITE:location.origin+location.pathname,HOME=ONL?BASE+'?openExternalBrowser=1':'https://claude.ai/artifact/XojXKzh8b88QC4Ax33rM92';
@@ -1648,17 +1648,27 @@ function bZako(o,d){const A=BB;o.t+=d;o.fl=Math.max(0,(o.fl||0)-d);if(o.out){o.o
   if(Math.abs(b.x-o.x)>6)o.f=b.x>o.x?-1:1;if(m>72){let s=BSPD[o.k]*A.D.zs*d,vx=(b.x-o.x)/m,vv=(b.v-o.v)/m;for(const q of A.E)if(q!==o&&!q.out){const r=bR(q,o);if(r<62&&r>0){vx+=(o.x-q.x)/r*.9;vv+=(o.v-q.v)/r*.9}}o.x+=vx*s;o.v+=vv*s}
   else if(o.cd<=0&&bAu()){const a=Math.atan2(b.v-o.v,b.x-o.x);o.wd=.85*A.D.zT;bZ({k:'c',x:o.x+Math.cos(a)*52,v:o.v+Math.sin(a)*52,r:54,T:.85,o,sm:1,f:7})}}
 // CPU の仲間: 赤い所から出る → たすける → ひろう → たたく
-function bAI(e,d){const A=BB;e.at-=d;let gx=0,gv=0,go=0;const z=A.Z.find(z=>z.t>z.T*.3&&bIn(z,e,26));
+function bAI(e,d){const A=BB;e.at-=d;let gx=0,gv=0,go=0;const z=A.Z.find(z=>z.t>z.T*.24&&bIn(z,e,30));
   if(z){let a;if(z.k==='l'){const c=Math.cos(z.a),s=Math.sin(z.a),w=-(e.x-z.x)*s+(e.v-z.v)*c;a=z.a+(w>=0?1.57:-1.57)}else if(z.k==='d'){const r=bR(e,z);a=Math.atan2(e.v-z.v,e.x-z.x)+(r<(z.r0+z.r)/2?3.14:0)}else if(z.k==='s'){let q=Math.atan2(e.v-z.v,e.x-z.x),w=q-z.a;a=q+(Math.sin(w)>=0?1.1:-1.1)}else a=Math.atan2(e.v-z.v,e.x-z.x)+.01;gx=Math.cos(a);gv=Math.sin(a);if(e.x<BF[0]+30&&gx<0||e.x>BF[1]-30&&gx>0)gx*=-.4;if(e.v<BF[2]+30&&gv<0||e.v>BF[3]-30&&gv>0)gv*=-.4;go=1}
-  else{const dn=A.P.filter(q=>!bUp(q)).sort((a,b)=>bR(a,e)-bR(b,e))[0],it=A.I.find(i=>bR(i,e)<(i.k==='h'&&e.hp<4?420:150)),o=bNear(e,1e9);const T=dn&&!A.Z.some(z=>z.b&&bIn(z,dn,10))?dn:it&&(!e.ig||e.ig<A.t)?it:o;if(!T&&!o){e.mx=e.mv=0;return}const r=T===o?bD(e,o):bR(e,T),sl=T===o?74+e.i*6:T===dn?34:8;if(r>sl){const q=bR(e,T)||1,sd=T===o?Math.sin(A.t*.7+e.i*2)*.35:0;gx=(T.x-e.x)/q;gv=(T.v-e.v)/q;[gx,gv]=[gx-gv*sd,gv+gx*sd];go=1}
-    if(o&&bD(e,o)<100&&e.at<=0){bTap(e);e.at=e.tap===3?rnd(.8,1.3):rnd(.28,.42)}if(e.gp>=1&&o&&bD(e,o)<260&&(A.B||Math.random()<d*.6))bSpecial(e)}
+  else{const k=e.i%100,dn=A.P.filter(q=>!bUp(q)&&!q.gone).sort((a,b)=>bR(a,e)-bR(b,e))[0];
+    // ねらう敵: 近い敵。ほかの仲間がもう行ってる敵は後まわし
+    let o=null,m=1e9;for(const q of bFoes()){let w=bD(e,q);if(!q.boss)for(const f of A.P)if(f!==e&&f.ai&&f.tgt===q)w+=170;if(q.boss&&k%2&&A.E.some(z=>!z.out&&bR(z,e)<260))w+=120;if(e.tgt===q)w-=60;if(w<m){m=w;o=q}}e.tgt=o;
+    // 落とし物: ハートが減ってたらハート、敵が遠いときは鉄も取りにいく
+    let it=null,im=1e9;for(const q of A.I){if(q.t<.3)continue;const w=bR(q,e),L=q.k==='h'?e.hp<4?600:0:o&&bD(e,o)<110?130:360;if(w<L&&w<im){im=w;it=q}}
+    const T=dn&&!A.Z.some(z=>z.b&&bIn(z,dn,10))?dn:it||o;e.ob=(e.ob||0)-d;
+    if(T){const near=T===o,q=bR(e,T)||1,x=(T.x-e.x)/q,v=(T.v-e.v)/q,sl=near?o.boss?26:52:T===dn?30:6,r=near?bD(e,o):q;
+      if(near&&e.ob>0&&r<190){const c=e.od||1;gx=-v*c+x*(r>90?.35:-.25);gv=x*c+v*(r>90?.35:-.25);go=1}   // なぐったら まわりこむ
+      else if(r>sl){const w=near&&r>150?Math.sin(A.t*1.3+k*2.1)*.4:0;gx=x-v*w;gv=v+x*w;go=1}}
+    else{const a=A.t*.5+k*2.1;const tx=600+Math.cos(a)*240-e.x,tv=800+Math.sin(a)*300-e.v,q=Math.hypot(tx,tv)||1;if(q>40){gx=tx/q;gv=tv/q;go=1}}   // ひまなら見回り
+    if(o&&bD(e,o)<108&&e.at<=0){bTap(e);e.at=e.tap===3?rnd(.35,.6):rnd(.2,.3);if(e.tap===3){e.ob=rnd(.5,.95);e.od=Math.random()<.5?1:-1}}
+    if(e.gp>=1&&o&&bD(e,o)<280&&(A.B||A.E.filter(z=>!z.out&&bR(z,e)<300).length>1||Math.random()<d*.6))bSpecial(e)}
   for(const q of A.P)if(q!==e&&bUp(q)){const r=bR(q,e);if(r<50){gx+=(e.x-q.x)/(r+1)*.6;gv+=(e.v-q.v)/(r+1)*.6}}
   const s=Math.hypot(gx,gv*BK);if(go&&s>.05){e.mx+=(gx/s-e.mx)*Math.min(1,d*9);e.mv+=(gv*BK/s-e.mv)*Math.min(1,d*9)}else e.mx=e.mv=0}
 function bWho(e,d){const A=BB;e.inv-=d;e.tt+=d;e.hit-=d;if(!bUp(e)){e.dt+=d;let h=0;for(const q of A.P)if(q!==e&&bUp(q)&&!q.gone&&bR(q,e)<BWR)h=1;e.hl_=h;if(h){const o=Math.floor(e.rv*BRV);e.rv+=d/BRV;if(Math.floor(e.rv*BRV)>o&&e.rv<1)snd(440+o*110,.14,'triangle',.1,640+o*110)}if(e.rem)e.rv=Math.min(.99,e.rv);if(e.rv>=1){A.sent=0;e.hp=3;e.inv=2.2;e.rv=0;ksnd('g_rev',.6);bSay('ふっかつ！',e.x,e.v-130,'#8fffb0',24);bPuff(e.x,e.v,20,'#b0ffc8',1.5,30)}return}
   if(e.rem)bFix(e,d);else if(e.ai)bAI(e,d);else{const k=A.key,kx=(k.r||0)-(k.l||0),kv=(k.d||0)-(k.u||0);if(kx||kv){const q=Math.hypot(kx,kv);e.mx=kx/q;e.mv=kv/q;A.kb=1}else if(A.kb){A.kb=0;e.mx=e.mv=0}}
-  if(!e.rem)e.gp=Math.min(1,e.gp+d/(e.ai?34:27));if(!e.ai&&!e.rem&&e.gp>=1&&!e.rd){e.rd=1;ksnd('g_max',.5);buzz([25,30,25]);bSay('必殺技 いけるで！',e.x,e.v-150,'#ffe45a',20)}if(e.gp<1)e.rd=0;
+  if(!e.rem)e.gp=Math.min(1,e.gp+d/(e.ai?30:27));if(!e.ai&&!e.rem&&e.gp>=1&&!e.rd){e.rd=1;ksnd('g_max',.5);buzz([25,30,25]);bSay('必殺技 いけるで！',e.x,e.v-150,'#ffe45a',20)}if(e.gp<1)e.rd=0;
   if(e.sp>0){e.sp-=d;bSpTick(e,d)}
-  const sl=e.pt>0?.35:e.sp>0?(e.st==='spin'?.8:e.st==='bari'||e.st==='rain'||e.st==='hell'||e.st==='big'?1:.25):1,V=BV0*(BSP_[e.c]||1)*(e.ai&&e!==A.me?.95:1)*sl,mm=Math.hypot(e.mx,e.mv);e.x+=e.mx*V*d+(e.kx||0)*d;e.v+=e.mv*V/BK*d+(e.kv||0)*d;e.kx=(e.kx||0)*.88;e.kv=(e.kv||0)*.88;
+  const sl=e.pt>0?.35:e.sp>0?(e.st==='spin'?.8:e.st==='bari'||e.st==='rain'||e.st==='hell'||e.st==='big'?1:.25):1,V=BV0*(BSP_[e.c]||1)*(e.ai&&e!==A.me?1.06:1)*sl,mm=Math.hypot(e.mx,e.mv);e.x+=e.mx*V*d+(e.kx||0)*d;e.v+=e.mv*V/BK*d+(e.kv||0)*d;e.kx=(e.kx||0)*.88;e.kv=(e.kv||0)*.88;
   if(e.lt>0){e.lt-=d;e.x+=Math.cos(e.pa)*e.ld*d;e.v+=Math.sin(e.pa)/BK*e.ld*d}if(e.pt>0){e.pt-=d;if(e.hd>0&&(e.hd-=d)<=0)bPunch(e);if(e.pt<=.03&&e.q){e.q=0;e.pt=0;bTap(e)}}
   const B=A.B;if(B&&B.hp>0&&B.h<40&&B.st!=='in'){const r=bR(e,B);if(r<66){const a=Math.atan2(e.v-B.v,e.x-B.x);e.x=B.x+Math.cos(a)*66;e.v=B.v+Math.sin(a)*66}}
   e.x=Math.max(BF[0]-30,Math.min(BF[1]+30,e.x));e.v=Math.max(BF[2]-20,Math.min(BF[3]+10,e.v));
