@@ -160,7 +160,8 @@ function gen(){while(1){const l=seg[seg.length-1],e=l.x+l.w;if(l.kind==='arena'&
   if(kind==='deck'&&!nearGoal&&Q()<.35){const h=qr(18,36),dn=y-h<base-85?1:Q()<.35?1:-1;if(y+h*dn<base+56)add(qr(110,170),y,y+h*dn,'deck');else add(120,y,y-h,'deck')}}}
 function reset(from=0){bo=null;obas=[];ban=null;seg=[];items=[];parts=[];texts=[];p={from,bm:[],th:0,rb:0,fg:0,fr:0,fw:0,sg:0,sc:0,pk:0,bk:0,gd:0,x:0,y:base,vy:0,v:205,n:1,air:0,jumps:0,co:0,buf:0,run:0,score:0,sway:0,sv:0,dead:0,push:0,sq:0,held:false,ms:0,why:0,hp:2,inv:0,tk:0,tkd:0,sup:0,cam:0,ba:0,cb:0,host:0,off:-from*SL*22,bdone:VR?1e9:from-1};p.ms=from;shown=-1;add(760,base,base,'deck');bar(330,base-20);bar(450,base-20);gen();hud()}
 let hpS='';function hp(){const kr=!!(VR&&VR.kr&&!KR.hb),k=(mode==='run')+'|'+p.hp+kr;if(k===hpS)return;hpS=k;$('hp').hidden=mode!=='run'||kr;$('hp').setAttribute('aria-label','ライフ残り'+p.hp);$('hp').innerHTML=[0,1].map(i=>`<svg viewBox="0 0 32 29"><path d="M16 27C3 18 2 12 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 3-1 9-14 18z" fill="${i<p.hp?'#ff3f5e':'#3a1230'}" stroke="#fff4dc" stroke-width="2.500"/></svg>`).join('')}
-let shown=-1;function hud(){if(VR&&VR.kr)return krBar();$('score').textContent=Math.floor(p.score).toLocaleString();$('dist').textContent=meters()+'m';$('iron').textContent=p.n+'本';
+let shown=-1,hudK='';function hudFit(k){if(k===hudK)return;hudK=k;const n=+k.split('/')[0],w=(cv.clientWidth||390)-186,f=Math.min(21,w/Math.max(1,n)/.72);for(const i of['score','dist','iron'])$(i).style.fontSize=n&&f<21?Math.max(11,f).toFixed(1)+'px':''}
+function hud(){if(VR&&VR.kr){hudFit('0');return krBar()}$('score').textContent=Math.floor(p.score).toLocaleString();$('dist').textContent=meters()+'m';$('iron').textContent=p.n+'本';hudFit(($('score').textContent.length+$('dist').textContent.length+$('iron').textContent.length+1)+'/'+cv.clientWidth);
   hp();const k=Math.floor(meters()/SL);if(k!==shown){shown=k;if(mode==='run')mplay(k%7,Math.floor(k/7));$('lap').textContent=(Math.floor(k/7)+1)+'周目';$('route').innerHTML=CITY.map((c,i)=>i===k%7?`<b>${c}</b>`:i<k%7?`<i>${c}</i>`:`<span>${c}</span>`).join('')}}
 function say(t,x,y,c='#fff4dc'){texts.push({t,x,y,c,l:1})}
 function puff(x,y,n,c,k=1){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-90,90)*k,vy:-rnd(20,150)*k,l:rnd(.3,.7)*Math.sqrt(k),r:rnd(1.5,3.5)*Math.sqrt(k),c})}
@@ -412,7 +413,7 @@ function star(x,y,r,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCu
 // 専用サイトで開いたときだけオンライン機能を出す(claude.aiの中では外のサーバーにつながらない)
 // ── 版 ── 公開するたびに1ふやす。version.json と比べて、古かったら「新しくしてな」を出す
 // NV は対戦のきまりが変わったときだけふやす。アプリとブラウザは NV が同じならいっしょに遊べる
-const VER=84,NV=44;let vNew=0,vCkT=0;
+const VER=85,NV=44;let vNew=0,vCkT=0;
 // ストアのアプリの中かどうか。アプリでは、友だちに送るリンクは公開サイトのほうにする
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),SITE='https://socialmediapresents-pixel.github.io/tetsu-katsugi/',STORE={ios:'',android:''};if(NAT)document.documentElement.classList.add('nat');
 const ONL=NAT||/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname),BASE=NAT?SITE:location.origin+location.pathname,HOME=ONL?BASE+'?openExternalBrowser=1':'https://claude.ai/artifact/XojXKzh8b88QC4Ax33rM92';
