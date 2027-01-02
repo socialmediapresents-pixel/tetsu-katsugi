@@ -407,7 +407,7 @@ function star(x,y,r,c){g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.quadraticCu
 // 専用サイトで開いたときだけオンライン機能を出す(claude.aiの中では外のサーバーにつながらない)
 // ── 版 ── 公開するたびに1ふやす。version.json と比べて、古かったら「新しくしてな」を出す
 // NV は対戦のきまりが変わったときだけふやす。アプリとブラウザは NV が同じならいっしょに遊べる
-const VER=82,NV=43;let vNew=0,vCkT=0;
+const VER=83,NV=43;let vNew=0,vCkT=0;
 // ストアのアプリの中かどうか。アプリでは、友だちに送るリンクは公開サイトのほうにする
 const CAP=window.Capacitor,NAT=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),SITE='https://socialmediapresents-pixel.github.io/tetsu-katsugi/',STORE={ios:'',android:''};if(NAT)document.documentElement.classList.add('nat');
 const ONL=NAT||/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname),BASE=NAT?SITE:location.origin+location.pathname,HOME=ONL?BASE+'?openExternalBrowser=1':'https://claude.ai/artifact/XojXKzh8b88QC4Ax33rM92';
